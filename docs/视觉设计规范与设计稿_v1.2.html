@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>视觉设计规范与设计稿 v1.2｜世纪中大 山高水长</title>
+<style>
+:root{--red:#882d27;--red-d:#401918;--gold:#edb91b;--gold2:#d69827;--cream:#f5efdb;--green:#054d20;--green2:#066a2a;--ink:#2b2420;--sub:#857a68;--line:#e2d8c3}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f0e6;color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.75}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px 100px}
+.hero{background:linear-gradient(120deg,#07160c,#0c3b1d 55%,#401918);color:#f6e7c8;padding:56px 40px 46px;margin-bottom:10px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:360px;height:360px;border:1px solid rgba(237,185,27,.25);border-radius:50%}
+.hero .in{max-width:1240px;margin:0 auto;position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.hero small{letter-spacing:4px;font-size:12px;opacity:.7}
+.hero h1{font-family:"STKaiti","Kaiti SC",serif;font-size:44px;color:var(--gold);margin:10px 0 6px;font-weight:normal;letter-spacing:6px}
+.hero p{margin:0;opacity:.85}
+.hero img{width:230px}
+.meta{display:flex;gap:28px;font-size:12.5px;opacity:.8;margin-top:18px}
+h2{font-size:22px;color:var(--red-d);margin:54px 0 6px;display:flex;align-items:baseline;gap:12px}
+h2 span{font-family:Georgia,serif;font-size:14px;color:var(--gold2);letter-spacing:2px}
+.lead{color:var(--sub);margin:0 0 18px}
+h3{font-size:15px;margin:24px 0 10px;color:var(--ink)}
+.card{background:#fffdf7;border:1px solid var(--line);border-radius:10px;padding:22px 24px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+.kw{display:flex;flex-direction:column;gap:6px}
+.kw b{font-family:"STKaiti","Kaiti SC",serif;font-size:24px;color:var(--red);font-weight:normal}
+.kw p{margin:0;color:#5b5146;font-size:13px}
+.sw{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.sw .c{height:86px;display:flex;align-items:flex-end;padding:8px 10px;font-size:11px;font-family:Menlo,monospace}
+.sw .t{padding:10px 12px;font-size:12.5px}
+.sw .t b{display:block;font-size:13.5px}
+.sw .t span{color:var(--sub);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fffdf7}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:middle}
+th{background:#efe6d2;font-weight:600}
+code{font-family:Menlo,monospace;font-size:12px;background:#efe6d2;padding:1px 6px;border-radius:3px;color:var(--red)}
+.frame{position:relative;background:#0a150d;border-radius:10px;height:300px;overflow:hidden;color:#cfd8d1;font-size:12px}
+.frame .hd{position:absolute;left:0;right:0;top:0;height:44px;border-bottom:1px dashed rgba(237,185,27,.6);display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(237,185,27,.08)}
+.frame .bd{position:absolute;left:7%;right:7%;top:62px;bottom:74px;border:1px dashed rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.frame .dk{position:absolute;left:0;right:0;bottom:0;height:50px;background:rgba(136,45,39,.75);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.frame em{font-style:normal;color:var(--gold);font-family:Menlo,monospace}
+.type .row{display:flex;align-items:baseline;gap:20px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.type .row:last-child{border:0}
+.type .lab{width:170px;flex:none;font-size:12px;color:var(--sub)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.art{cursor:zoom-in}
+.art .img{border-radius:8px;overflow:hidden;border:1px solid #d8ccb2;box-shadow:0 8px 20px rgba(64,25,24,.08);transition:.25s;background:#000}
+.art:hover .img{transform:translateY(-4px);box-shadow:0 16px 30px rgba(64,25,24,.16)}
+.art img{width:100%;display:block}
+.art p{margin:8px 0 0;font-size:13px;display:flex;justify-content:space-between}
+.art p b{color:var(--red)}
+.art p span{color:var(--sub);font-size:12px}
+.full img{width:100%;display:block;border-radius:10px;border:1px solid #d8ccb2}
+.lb{position:fixed;inset:0;background:rgba(20,14,10,.92);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out;padding:30px}
+.lb.show{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:6px}
+.lb p{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#f6e7c8;font-size:13px}
+a{color:var(--green2)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.do,.dont{border-radius:10px;padding:14px 18px;font-size:13px}
+.do{background:#e9f3ea;border:1px solid #b9d8bf}.dont{background:#fbeaea;border:1px solid #efc2c2}
+.do b{color:#1f7a3d}.dont b{color:#b0322b}
+ul{margin:6px 0;padding-left:20px}
+</style></head>
+<body>
+<header class="hero"><div class="in"><div><small>VISUAL SPECIFICATION &amp; ARTBOARDS</small><h1>世纪中大　山高水长</h1><p>中山大学百年校庆网站 · 视觉设计规范与页面设计稿</p>
+<div class="meta"><span>版本 v1.2（2024-01-26 设计评审定稿）</span><span>设计基准 1440 × 900 · 移动 390 × 844</span><span>配套：PRD v1.3 / 高保真原型 v1.3</span></div></div>
+<img src="../prototype/assets/logo.png" alt=""></div></header>
+<div class="wrap">
+
+<h2>01 设计方向 <span>DIRECTION</span></h2>
+<p class="lead">首页三稿（“书卷”“红楼”“山水”）评审后合并为现在的方向：以校园建筑的红砖绿瓦为色彩来源，以档案和书卷为内容容器，整体像走进一座夜间开放的校史馆。</p>
+<div class="grid g3">
+<div class="card kw"><b>红砖绿瓦</b><p>主色取自怀士堂、马丁堂等康乐园建筑：砖红做强调与底部栏目坞，墨绿做大面积底色，金色只用于“当前、重要、可点”。</p></div>
+<div class="card kw"><b>档案质感</b><p>文章、贺卡、弹层统一用米色纸张底（#F5EFDB），历史图片默认灰度或轻度做旧，悬停恢复原色，让“翻阅”有反馈。</p></div>
+<div class="card kw"><b>沉浸展陈</b><p>深色全屏底 + 顶部一级导航 + 底部栏目坞，内容区不放边栏、不放广告位，一屏只讲一件事。</p></div>
+</div>
+
+<h2>02 色彩 <span>COLOR</span></h2>
+<p class="lead">金色在任何一屏中的面积不超过 5%；红色只出现在底部栏目坞、主按钮和强调标题。</p>
+<div class="grid g6">
+<div class="sw"><div class="c" style="background:#edb91b;color:#5a3d00">#EDB91B</div><div class="t"><b>校庆金</b><span>选中态、栏目名、数字</span></div></div>
+<div class="sw"><div class="c" style="background:#d69827;color:#fff">#D69827</div><div class="t"><b>旧金</b><span>年份、学者姓名</span></div></div>
+<div class="sw"><div class="c" style="background:#882d27;color:#fff">#882D27</div><div class="t"><b>砖红</b><span>主按钮、详情按钮</span></div></div>
+<div class="sw"><div class="c" style="background:#401918;color:#fff">#401918</div><div class="t"><b>深砖红</b><span>纸张上的标题</span></div></div>
+<div class="sw"><div class="c" style="background:#066a2a;color:#fff">#066A2A</div><div class="t"><b>琉璃绿</b><span>悬停底、分页选中</span></div></div>
+<div class="sw"><div class="c" style="background:#054d20;color:#fff">#054D20</div><div class="t"><b>墨绿</b><span>倒计时底、日期块</span></div></div>
+<div class="sw"><div class="c" style="background:#07160c;color:#9fb5a6">#07160C</div><div class="t"><b>夜色</b><span>内页背景（径向渐变）</span></div></div>
+<div class="sw"><div class="c" style="background:#f5efdb;color:#857a68">#F5EFDB</div><div class="t"><b>宣纸米</b><span>纸张底、下拉菜单</span></div></div>
+<div class="sw"><div class="c" style="background:#e8d19f;color:#5a3d00">#E8D19F</div><div class="t"><b>浅金</b><span>纸张分隔、描边</span></div></div>
+<div class="sw"><div class="c" style="background:rgba(255,255,255,.72);color:#333;background-color:#4a5a4f">72% 白</div><div class="t"><b>正文白</b><span>深色底正文</span></div></div>
+<div class="sw"><div class="c" style="background:#82827f;color:#fff">#82827F</div><div class="t"><b>辅助灰</b><span>日期、注释</span></div></div>
+<div class="sw"><div class="c" style="background:#07c160;color:#fff">#07C160</div><div class="t"><b>微信绿</b><span>仅小程序入口</span></div></div>
+</div>
+<p style="font-size:12.5px;color:var(--sub);margin-top:10px">内页背景：<code>radial-gradient(ellipse at 50% -10%, #0C3B1D 0, #07160C 45%, #020403 100%)</code>；深色底上正文使用 72% 白（对比度 ≥ 4.5:1），说明文字 55% 白。</p>
+
+<h2>03 字体与字号 <span>TYPOGRAPHY</span></h2>
+<div class="grid g2">
+<div class="card type">
+<div class="row"><span class="lab">主题语 / 书法 PNG</span><span style="font-family:STKaiti,'Kaiti SC',serif;font-size:32px;color:var(--red-d);letter-spacing:6px;white-space:nowrap">世纪中大 山高水长</span></div>
+<div class="row"><span class="lab">栏目名 · 楷体 30–34px</span><span style="font-family:STKaiti,'Kaiti SC',serif;font-size:30px;color:var(--gold2);letter-spacing:3px">捐赠祝福</span></div>
+<div class="row"><span class="lab">页面标题 · 宋体 Bold 28px</span><span style="font-family:'Songti SC',serif;font-weight:bold;font-size:26px">本科教学概况</span></div>
+<div class="row"><span class="lab">导航 · 宋体 17px</span><span style="font-family:'Songti SC',serif;font-size:17px">校庆动态　百年峥嵘　百年树人</span></div>
+<div class="row"><span class="lab">正文 · 宋体 15–16px / 行高 2</span><span style="font-family:'Songti SC',serif;font-size:15px">博学　审问　慎思　明辨　笃行</span></div>
+<div class="row"><span class="lab">数字 · Georgia</span><span style="font-family:Georgia,serif;font-size:30px;color:var(--gold2)">262 · 2024.02.24</span></div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">使用规则</h3>
+<ul>
+<li>中文统一使用思源宋体（Regular / SemiBold），系统缺失时回退 Songti SC → 宋体；栏目名使用楷体，正式上线前由设计导出为 WebFont 子集（仅含栏目名用字，约 60 字，≈ 40KB）。</li>
+<li>主题语“世纪中大 山高水长”使用校庆标识配套书法字，只以 PNG 出现，不用字体渲染。</li>
+<li>数字、日期、英文副标题使用 Georgia，和宋体气质接近，不用无衬线体。</li>
+<li>字号阶梯：12 / 13 / 14 / 15 / 16 / 17 / 20 / 22 / 28 / 34 / 44 / 64，页面内不出现阶梯外字号。</li>
+<li>移动端：正文 15px，栏目名 17px，主题语 30px。</li>
+</ul></div></div>
+
+<h2>04 布局与间距 <span>LAYOUT</span></h2>
+<div class="grid g2">
+<div class="frame"><div class="hd"><span>顶部导航 <em>84px</em> · 渐变透明，滚动 &gt;40px 变实色</span><span><em>标识 150px</em></span></div>
+<div class="bd"><b style="color:#fff;font-size:13px">内容区 宽 86%（max 1240px）居中</b><span>上留 <em>120px</em>（导航 84 + 36），下留 <em>140px</em>（栏目坞 95 + 45）</span></div>
+<div class="dk"><span>底部栏目坞 <em>95px</em>（装饰 19 + 可点 76）</span><span>栏目名 16% · 二级栏目 · 中大主页</span></div></div>
+<div class="card"><h3 style="margin-top:0">间距与圆角</h3>
+<table><tr><th>Token</th><th>值</th><th>用途</th></tr>
+<tr><td>space-xs / s / m</td><td>4 / 8 / 12</td><td>图标与文字、标签内边距</td></tr>
+<tr><td>space-l / xl</td><td>16 / 22</td><td>卡片间距、卡片内边距</td></tr>
+<tr><td>space-2xl / 3xl</td><td>34 / 46</td><td>模块间距、列表与图片间距</td></tr>
+<tr><td>radius</td><td>4 / 6 / 8 / 10 / 12</td><td>日期块 / 下拉 / 图片 / 卡片 / 弹层</td></tr>
+<tr><td>断点</td><td>≤1024 / ≥1025</td><td>移动布局 / 桌面布局</td></tr>
+</table></div></div>
+
+<h2>05 动效 <span>MOTION</span></h2>
+<p class="lead">动效只做三件事：提示进度（祥云描边、刻度尺）、给反馈（悬停、选中）、营造氛围（背景缓放、泡泡漂浮、灯笼摆动）。氛围类动效都是慢速循环，不打断阅读。</p>
+<table>
+<tr><th>名称</th><th>时长</th><th>缓动</th><th>用在哪</th></tr>
+<tr><td>轮播淡入淡出</td><td>1000ms（停留 4000ms）</td><td>ease</td><td>首页大图</td></tr>
+<tr><td>祥云描边</td><td>4000ms</td><td>linear</td><td>首页轮播进度</td></tr>
+<tr><td>倒计时数字滚动</td><td>1400ms</td><td>cubic-bezier(.2,.8,.2,1)</td><td>首页倒计时</td></tr>
+<tr><td>下拉菜单</td><td>250ms，收起延迟 200ms</td><td>ease</td><td>顶部导航</td></tr>
+<tr><td>全屏菜单</td><td>背景 550ms，内容延迟 250ms 淡入</td><td>cubic-bezier(.7,0,.2,1)</td><td>菜单</td></tr>
+<tr><td>列表行悬停</td><td>350ms</td><td>ease</td><td>绿色渐变由左向右展开</td></tr>
+<tr><td>书页翻转</td><td>700ms，350ms 时换内容</td><td>ease-in</td><td>中山手创</td></tr>
+<tr><td>时间轴平移</td><td>700ms，滚轮节流 700ms</td><td>cubic-bezier(.3,.8,.3,1)</td><td>世纪中大</td></tr>
+<tr><td>弹层弹出</td><td>350ms，0.9→1</td><td>cubic-bezier(.2,.9,.3,1.2)</td><td>视频、送祝福、下载须知</td></tr>
+<tr><td>背景缓放</td><td>20s 循环，1.05→1.12</td><td>linear</td><td>送祝福、捐赠、云看展等场景页</td></tr>
+<tr><td>泡泡漂浮 / 灯笼摆动</td><td>7s / 3.2s 循环</td><td>ease-in-out</td><td>送祝福</td></tr>
+</table>
+
+<h2>06 组件 <span>COMPONENTS</span></h2>
+<p class="lead">组件库与原型共用同一份样式文件，开发直接按组件编号对照切图。在线版：<a href="../prototype/components.html" target="_blank">prototype/components.html</a></p>
+<div class="full art" data-cap="组件库总览"><img src="img/c_components.jpg" alt="组件库"></div>
+
+<h2>07 页面设计稿 <span>ARTBOARDS · 1440 × 900</span></h2>
+<p class="lead">点击任意画板放大查看。画板编号与 PRD 页面编号一致。</p>
+<div class="board" id="board"></div>
+
+<h2>08 移动端 <span>MOBILE · 390 × 844</span></h2>
+<div class="full art" data-cap="移动端关键页面"><img src="img/m_board.jpg" alt="移动端"></div>
+
+<h2>09 图片与切图规范 <span>ASSETS</span></h2>
+<div class="grid g2">
+<table>
+<tr><th>类型</th><th>尺寸</th><th>格式 / 体积</th></tr>
+<tr><td>首页轮播</td><td>1920 × 980</td><td>JPG ≤ 600KB，主体居中偏上（顶部 120px、底部 160px 不放关键信息）</td></tr>
+<tr><td>场景页背景</td><td>1920 × 1080</td><td>JPG ≤ 500KB</td></tr>
+<tr><td>新闻封面</td><td>900 × 558</td><td>JPG ≤ 300KB</td></tr>
+<tr><td>视频封面</td><td>800 × 500（16:10）</td><td>JPG ≤ 200KB</td></tr>
+<tr><td>学者照片</td><td>404 × 496（2x）</td><td>JPG，黑白原图即可，前端统一灰度</td></tr>
+<tr><td>图标</td><td>34 × 34（2x）</td><td>PNG，白色线性，默认 / 选中两套</td></tr>
+</table>
+<div class="card"><h3 style="margin-top:0">交付说明</h3>
+<ul>
+<li>切图命名：<code>模块_元素_状态@2x.png</code>，如 <code>nav_i1_on@2x.png</code>、<code>zf_btn1@2x.png</code>。</li>
+<li>云校园插画按 背景 / 山体 ×5 / 建筑 ×5 / 云 ×3 分层导出，建筑单独成图，便于后续替换。</li>
+<li>底部栏目坞背景为整图 <code>footer_b1.png</code>（含祥云装饰），横向拉伸不变形区域在中段。</li>
+<li>贺卡模板按 750 × 1206 出图，头像、昵称、祝福语、二维码位置标注见组件 C08 / 原型第③步。</li>
+</ul></div></div>
+
+<h3>标识使用</h3>
+<div class="dos"><div class="do"><b>✓ 正确</b><ul><li>深色底使用反白标识；纸张底使用标准色标识</li><li>标识四周留白不少于标识高度的 1/4</li></ul></div>
+<div class="dont"><b>✗ 禁止</b><ul><li>拉伸变形、改色、加描边或投影</li><li>把主题语书法与标识拆开重新组合</li></ul></div></div>
+
+</div>
+<div class="lb" id="lb"><img alt=""><p></p></div>
+<script>
+const arts=[['p01_home','P-HOME','首页'],['p02_menu','G-MENU','全屏菜单'],['p03_dropdown','G-NAV','导航下拉'],['p04_guide','G-GUIDE','首访引导'],['p05_tzgg','P-TZGG','通知公告'],['p06_xqhd','P-XQHD','校庆活动 · 筛选'],['p07_xqxw','P-XQXW','校庆新闻'],['p08_video','P-XQSP','校庆视频 · 播放层'],['p09_mtbd','P-MTBD','媒体报道'],['p10_detail','P-DETAIL','文章详情'],['p11_zssc','P-ZSSC','中山手创'],['p12_sjzd','P-SJZD','世纪中大'],['p13_bkjxgk','P-BKJXGK','本科教学概况'],['p29_zyjxtx','P-ZYJXTX','卓越教学体系'],['p14_xzda','P-XZDA','学者档案'],['p15_xkda','P-XKDA','学科档案'],['p16_szf','P-SZF','送祝福 · 祝福墙'],['p17_szf1','P-SZF-1','送祝福 · ①选祝福语'],['p18_szf2','P-SZF-2','送祝福 · ②微信授权'],['p19_szf3','P-SZF-3','送祝福 · ③贺卡'],['p20_szf_empty','P-SZF-E','送祝福 · 空数据'],['p21_jz','P-JZ','捐赠'],['p22_yxy','P-YXY','云校园'],['p23_vr','P-YXY-VR','云校园 · 全景层'],['p24_ykz','P-YKZ','云看展'],['p25_xqbs','P-XQBS','校庆标识 · 下载须知'],['p26_wccp','P-WCCP','文创产品'],['p27_xyfw','P-XYFW','校友服务'],['p28_lxwm','P-LXWM','联系我们']];
+document.getElementById('board').innerHTML=arts.map(a=>`<div class="art" data-cap="${a[1]} ${a[2]}"><div class="img"><img src="img/${a[0]}.jpg" loading="lazy" alt="${a[2]}"${a[0]==='p10_detail'?' style="aspect-ratio:16/10;object-fit:cover;object-position:top"':''}></div><p><b>${a[1]}</b><span>${a[2]}</span></p></div>`).join('');
+const lb=document.getElementById('lb');
+document.addEventListener('click',e=>{const a=e.target.closest('.art');if(a){lb.querySelector('img').src=a.querySelector('img').src;lb.querySelector('p').textContent=a.dataset.cap;lb.classList.add('show');return;}if(e.target.closest('#lb'))lb.classList.remove('show');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('show')});
+</script>
+</body></html>

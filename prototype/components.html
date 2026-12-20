@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>组件库 · 世纪中大 山高水长</title>
+<link rel="stylesheet" href="css/proto.css">
+<style>
+body{background:#07160c;padding:40px 48px 60px;overflow:auto}
+.sheet{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;max-width:1500px;margin:0 auto}
+.cell{background:radial-gradient(ellipse at 50% 0,#0c3b1d,#06110a);border:1px solid rgba(237,185,27,.16);border-radius:10px;padding:16px 18px 18px;position:relative;overflow:hidden}
+.cell>h6{font:600 12px -apple-system,"PingFang SC",sans-serif;color:#9fb5a6;margin-bottom:14px;letter-spacing:1px}
+.cell>h6 b{color:var(--gold);margin-right:6px}
+.c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}
+.cell .hd{position:relative;height:84px;padding:0;background:transparent}
+.cell .hd .nav>li:first-child .sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.cell .dock{position:relative;bottom:auto}
+.cell .dock .tabs>li.force .pop{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.cell .modal{position:relative;display:flex;inset:auto}
+.cell .modal .mk{display:none}
+.cell .guide{position:relative;display:block;height:120px}
+.cell .guide .tip{position:absolute}
+.cell .toast{position:relative;left:auto;top:auto;transform:none;opacity:1;display:inline-block}
+.cell .lantern{position:relative;right:auto;top:auto}
+.cell .campus{position:relative}
+.cell .side-arrow{position:relative;top:auto;margin:0;display:inline-flex}
+.cell .gotop{position:relative;display:inline-flex;right:auto;bottom:auto}
+.cell .mp-btn{position:relative;right:auto;bottom:auto;display:inline-flex}
+.cell .cloud-arrow{position:relative;display:inline-flex;top:auto;left:auto;right:auto}
+.row-flex{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cap{font:12px -apple-system,"PingFang SC",sans-serif;color:#7f9486;margin-top:8px}
+.cell .rows li a.hov:before{width:100%}.cell .rows li a.hov .t{color:var(--gold);padding-left:34px}
+.sw{height:56px;border-radius:6px;margin-bottom:6px;border:1px solid rgba(255,255,255,.1)}
+.sws{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;font:11.5px -apple-system,"PingFang SC",sans-serif;color:#c9d3cc}
+.sws b{display:block;color:#fff;font-size:12px}
+</style></head>
+<body>
+<div class="sheet">
+
+<div class="cell c12"><h6><b>C01</b>顶部导航 · 悬停下拉（首项展开态）</h6>
+<header class="hd"><a class="logo"><img src="assets/logo.png"></a><ul class="nav">
+<li class="on"><a><img src="assets/nav_i1.png">校庆动态</a><div class="sub"><div class="box"><a>通知公告</a><a>校庆活动</a><a>校庆新闻</a><a>校庆视频</a><a>媒体报道</a></div></div></li>
+<li><a><img src="assets/nav_i2.png">百年峥嵘</a></li><li><a><img src="assets/nav_i3.png">百年树人</a></li><li><a><img src="assets/nav_i4.png">学术沿革</a></li><li><a><img src="assets/nav_i5.png">捐赠祝福</a></li><li><a><img src="assets/nav_i6.png">云上中大</a></li><li><a><img src="assets/nav_i7.png">校庆服务</a></li></ul>
+<a class="lang">EN</a><button class="burger"><i></i><i></i><i></i></button></header><div style="height:170px"></div></div>
+
+<div class="cell c12"><h6><b>C02</b>底部栏目坞 · 三级胶囊弹出态</h6><div style="height:56px"></div>
+<footer class="dock"><div class="row"><div class="tit">捐赠祝福</div><ul class="tabs"><li class="on force"><a><i></i>祝福</a><div class="pop"><a class="on">送祝福</a><a>视频祝福</a></div></li><li><a><i></i>捐赠</a></li></ul><a class="gw"><img src="assets/gw_i1.png">中大主页</a></div></footer></div>
+
+<div class="cell c7"><h6><b>C03</b>时间列表行 · 默认 / 悬停</h6>
+<ul class="rows"><li><a><span class="date" style="padding-left:40px;width:150px"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5"/><path d="M6 3v3l2 1.4"/></svg>2024.02.02</span><span class="t">关于举办中山大学建校100周年校园文创设计推广大赛的通知</span></a></li>
+<li><a class="hov"><span class="date" style="padding-left:40px;width:150px"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5"/><path d="M6 3v3l2 1.4"/></svg>2023.11.12</span><span class="t">中山大学100周年校庆公告（第一号）</span></a></li></ul>
+<div class="row-flex" style="margin-top:18px"><button class="loadmore" style="margin:0">点击加载更多</button><button class="loadmore loading" style="margin:0">数据加载中，请稍后...</button><button class="loadmore done" style="margin:0">加载完成</button></div><p class="cap">加载按钮三态：可点击 / 加载中 / 加载完成</p></div>
+
+<div class="cell c5"><h6><b>C04</b>分类标签 · 分页</h6>
+<div class="filters" style="justify-content:flex-start"><a>全部</a><a class="on">学术科研育人</a><a>师生校友同庆</a><a>校园民生工程</a></div>
+<div class="pager" style="justify-content:flex-start"><a>上页</a><a class="on">1</a><a>2</a><a>3</a><a>下页</a></div>
+<div class="row-flex" style="margin-top:22px"><span class="circ">‹</span><span class="circ dis">›</span><a class="cloud-arrow">‹</a><span class="side-arrow l">‹</span><span class="gotop">TOP</span></div><p class="cap">圆形翻页（含禁用态）/ 祥云箭头 / 侧边半圆箭头 / 返回顶部</p></div>
+
+<div class="cell c8"><h6><b>C05</b>图文新闻条目</h6>
+<ul class="news" style="margin:0"><li style="margin:0"><a><div class="dt"><b>13</b><span>2023.11</span></div><div class="imgw" style="width:260px;height:160px"><img src="assets/nw1.jpg"></div><div><h4>中山大学举行深圳校区建设碑记石、校训石、孙中山铜像落成仪式</h4><p>中大新闻网广州11月13日电 11月12日，中山大学举行深圳校区建设碑记石、校训石、孙中山铜像落成仪式。</p></div></a></li></ul></div>
+
+<div class="cell c4"><h6><b>C06</b>视频卡片</h6><a class="vcard" style="display:block"><div class="imgw"><img src="assets/v1.jpg"><span class="play"></span></div><h4>中山大学百年校庆标识动画</h4></a></div>
+
+<div class="cell c3"><h6><b>C07</b>学者卡片</h6><div class="scholar" style="width:100%;padding:0"><div class="in"><div class="ph"><img src="assets/xz4.jpg"></div><div class="txt"><h4>陈寅恪</h4><p>陈寅恪（1890-1969），著名历史学家、古典文学研究家、语言学家、诗人。</p></div></div></div></div>
+
+<div class="cell c5"><h6><b>C08</b>送祝福面板（第①步）</h6><div class="modal"><div class="body" style="animation:none"><div class="zf-panel" style="width:100%"><h3>为中大送祝福</h3><h6>点击祝福语送出祝福</h6>
+<div class="zf-steps"><span class="on"><b>1</b>选祝福语</span><i></i><span><b>2</b>微信授权</span><i></i><span><b>3</b>生成贺卡</span></div>
+<ul class="zf-list"><li class="on">世纪中大，山高水长</li><li>百年中大，生日快乐！</li><li>弦歌不辍，薪火相传</li></ul>
+<div class="btn-row"><button class="btn ghost">取消</button><button class="btn pri">送出祝福</button><button class="btn pri dis">禁用</button></div></div></div></div></div>
+
+<div class="cell c4"><h6><b>C09</b>祝福泡泡 · 灯笼入口 · 倒计时</h6>
+<div class="row-flex" style="align-items:flex-start;gap:22px"><div class="szf" style="position:relative;width:150px;height:300px;inset:auto;overflow:visible"><div class="bubble" style="left:0;top:0;width:130px;height:130px;animation:none"><span style="font-size:15px">世纪中大 山高水长</span></div><div class="bubble mine" style="left:20px;top:150px;width:110px;height:110px;animation:none"><span style="font-size:14px">生日快乐，中大！</span></div><div class="bubble" style="left:110px;top:120px;width:56px;height:56px;animation:none"></div></div>
+<img class="lantern" src="assets/zf_btn1.png" style="width:56px">
+<div class="countdown" style="margin-top:10px"><div class="lab">距建校100周年还有</div><div class="num"><div class="digit"><div class="col" style="transform:translateY(-20%)"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b></div></div><div class="digit"><div class="col" style="transform:translateY(-60%)"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b></div></div><div class="digit"><div class="col" style="transform:translateY(-20%)"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b></div></div><span class="unit">天</span></div></div></div>
+<p class="cap">普通泡泡 / 自己的祝福（金色光晕）/ 空泡</p></div>
+
+<div class="cell c3"><h6><b>C10</b>引导气泡 · Toast</h6><div class="guide"><div class="tip up" style="left:10px;top:18px">这里是一级栏目</div><div class="tip down" style="left:10px;top:66px">这里是二级 / 三级栏目</div></div>
+<button class="ok" style="position:relative;background:var(--gold);color:#3a2a00;font-size:16px;font-weight:bold;padding:10px 32px;border-radius:24px">我知道了</button>
+<div style="margin-top:18px"><div class="toast">邮箱已复制</div></div></div>
+
+<div class="cell c6"><h6><b>C11</b>展厅卡片 · 已开放 / 建设中</h6><div class="exh" style="grid-template-columns:1fr 1fr"><a class="online"><div class="ph"><img src="assets/kz1.jpg"></div><div class="tt"><h4>格兰堂校史馆</h4><div class="go">进入线上展厅 ›</div></div></a><a class="building"><span class="badge">建设中</span><div class="ph"><img src="assets/kz4.jpg"></div><div class="tt"><h4>南校园博物馆</h4><div class="go">博物馆展陈正在建设中</div></div></a></div></div>
+
+<div class="cell c6"><h6><b>C12</b>下载卡片 · 基金切换 · 校区竖幅</h6><div class="dl" style="grid-template-columns:1fr"><a><div class="ic">标识</div><div><h4>校庆视觉形象识别系统标识下载</h4><p>Download the VI system</p></div><span class="sz">ZIP · 18MB ↓</span></a></div>
+<div class="row-flex" style="margin-top:16px;align-items:flex-start"><div class="fund-tab" style="width:240px"><a class="on"><i>世</i><b>世纪中大发展基金</b></a><a><i>家</i><b>中大人·家基金</b></a></div>
+<div class="campus" style="margin-left:60px;margin-top:30px"><div class="flag" style="left:-44px;top:-24px">深圳校区</div><div class="lb" style="opacity:1;margin-top:100px">进入 深圳校区 全景 ›</div></div></div></div>
+
+</div></body></html>

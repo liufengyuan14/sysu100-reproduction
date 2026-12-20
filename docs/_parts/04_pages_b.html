@@ -1,0 +1,114 @@
+
+<h3 id="s5-6">5.6 送祝福（P0，独立组件）</h3>
+<p>这是全站唯一需要用户“动手”的功能，也是最可能被转发的页面。目标是让一个在朋友圈点进来的校友，<b>30 秒内</b>拿到一张印着自己微信头像和昵称的祝福贺卡。</p>
+<div class="two">
+<figure><img src="img/p17_szf1.jpg" alt=""><figcaption>图 5-13 第①步：选择祝福语</figcaption></figure>
+<figure><img src="img/p18_szf2.jpg" alt=""><figcaption>图 5-14 第②步：PC 端微信扫码授权</figcaption></figure>
+<figure><img src="img/p19_szf3.jpg" alt=""><figcaption>图 5-15 第③步：生成个人祝福贺卡</figcaption></figure>
+<figure><img src="img/p20_szf_empty.jpg" alt=""><figcaption>图 5-16 祝福墙无数据 / 接口异常时的降级展示</figcaption></figure>
+</div>
+
+<h4>5.6.1 主流程</h4>
+<svg viewBox="0 0 1080 650" style="width:100%;border:1px solid #e5e6eb;border-radius:8px;background:#fcfbf8">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a7d64"/></marker></defs>
+<g fill="none" stroke="#8a7d64" stroke-width="1.4">
+<path d="M150 50H186" marker-end="url(#ar)"/><path d="M330 50H361" marker-end="url(#ar)"/>
+<path d="M475 50H500V26H516" marker-end="url(#ar)"/><path d="M500 50V76H516" marker-end="url(#ar)"/>
+<path d="M690 26H720V140H95V176" marker-end="url(#ar)"/><path d="M690 76H720"/>
+<path d="M170 200H206" marker-end="url(#ar)"/><path d="M350 200H386" marker-end="url(#ar)"/><path d="M530 200H561" marker-end="url(#ar)"/>
+<path d="M715 200H1000V494" marker-end="url(#ar)"/><path d="M640 230V296" marker-end="url(#ar)"/>
+<path d="M710 330H736" marker-end="url(#ar)"/><path d="M940 330H1000"/>
+<path d="M640 360V406" marker-end="url(#ar)"/><path d="M710 430H746" marker-end="url(#ar)"/><path d="M835 450V488" marker-end="url(#ar)"/>
+<path d="M905 520H936" marker-end="url(#ar)"/><path d="M765 520H724" marker-end="url(#ar)"/><path d="M640 500V454" marker-end="url(#ar)"/>
+<path d="M1000 542V596" marker-end="url(#ar)"/><path d="M1000 572H760V596" marker-end="url(#ar)"/>
+<path d="M700 616H280V224" marker-end="url(#ar)"/>
+</g>
+<g font-size="13" text-anchor="middle" fill="#1f2329">
+<rect x="20" y="30" width="130" height="40" rx="6" fill="#fff" stroke="#882d27"/><text x="85" y="55">进入送祝福页</text>
+<rect x="190" y="30" width="140" height="40" rx="6" fill="#fff" stroke="#882d27"/><text x="260" y="55">请求祝福墙接口</text>
+<polygon points="365,50 420,22 475,50 420,78" fill="#fff8e6" stroke="#d69827"/><text x="420" y="55">有数据？</text>
+<rect x="520" y="8" width="170" height="36" rx="6" fill="#fff" stroke="#882d27"/><text x="605" y="31">泡泡随机展示 7 条</text>
+<rect x="520" y="58" width="170" height="36" rx="6" fill="#fff" stroke="#882d27"/><text x="605" y="81">仅空泡 + 引导文案</text>
+<rect x="20" y="180" width="150" height="40" rx="6" fill="#fff" stroke="#882d27"/><text x="95" y="205">点击灯笼“送祝福”</text>
+<rect x="210" y="180" width="140" height="40" rx="6" fill="#fff" stroke="#882d27"/><text x="280" y="205">单选预置祝福语</text>
+<rect x="390" y="180" width="140" height="40" rx="6" fill="#fff" stroke="#882d27"/><text x="460" y="205">点击“送出祝福”</text>
+<polygon points="565,200 640,170 715,200 640,230" fill="#fff8e6" stroke="#d69827"/><text x="640" y="205">会话内已授权？</text>
+<polygon points="570,330 640,300 710,330 640,360" fill="#fff8e6" stroke="#d69827"/><text x="640" y="335">微信内打开？</text>
+<rect x="740" y="310" width="200" height="40" rx="6" fill="#fff" stroke="#245bdb"/><text x="840" y="335">微信网页授权 → 回调换 uuid</text>
+<rect x="570" y="410" width="140" height="40" rx="6" fill="#fff" stroke="#245bdb"/><text x="640" y="435">展示授权二维码</text>
+<rect x="750" y="410" width="170" height="40" rx="6" fill="#fff" stroke="#245bdb"/><text x="835" y="435">轮询授权结果（2s/次）</text>
+<polygon points="765,520 835,492 905,520 835,548" fill="#fff8e6" stroke="#d69827"/><text x="835" y="525">120s 内扫码？</text>
+<rect x="560" y="500" width="160" height="40" rx="6" fill="#fdecec" stroke="#d64545"/><text x="640" y="525">二维码失效 · 点击刷新</text>
+<rect x="940" y="498" width="120" height="44" rx="6" fill="#882d27" stroke="#882d27"/><text x="1000" y="525" fill="#fff">生成祝福贺卡</text>
+<rect x="930" y="600" width="140" height="36" rx="6" fill="#fff" stroke="#066a2a"/><text x="1000" y="623">保存图片 / 分享</text>
+<rect x="700" y="600" width="120" height="36" rx="6" fill="#fff" stroke="#066a2a"/><text x="760" y="623">再送一条</text>
+</g>
+<g font-size="12" fill="#a8660b"><text x="503" y="20">是</text><text x="506" y="92">否</text><text x="730" y="192">是</text><text x="648" y="268">否</text><text x="716" y="322">是</text><text x="648" y="390">否</text><text x="912" y="512">是</text><text x="736" y="512">否</text></g>
+<g font-size="11.5" fill="#646a73"><text x="20" y="300">图例：</text><rect x="62" y="290" width="14" height="12" fill="#fff" stroke="#882d27"/><text x="82" y="300">页面操作</text><rect x="140" y="290" width="14" height="12" fill="#fff" stroke="#245bdb"/><text x="160" y="300">授权链路</text><polygon points="225,296 232,290 239,296 232,302" fill="#fff8e6" stroke="#d69827"/><text x="246" y="300">判断</text></g>
+</svg>
+<p class="muted small" style="text-align:center">图 5-17 送祝福主流程</p>
+
+<h4>5.6.2 页面构成与规则</h4>
+<table>
+<tr><th style="width:120px">模块</th><th>规则</th></tr>
+<tr><td>背景</td><td>校园实景大图，20s 缓慢放大循环；叠一层左上角光晕。</td></tr>
+<tr><td>祝福墙</td><td>10 个漂浮泡泡，大小、景深各不相同，上下浮动 18px（7s 一个周期，各泡错开相位）。鼠标移动时泡泡按景深反向位移，最大 30px，形成视差。其中 7 个显示从已送祝福中随机抽取的祝福语，每次进入页面重新洗牌。点击有文字的泡泡 toast “‘XXX’ —— 来自一位中大校友”。</td></tr>
+<tr><td>送祝福入口</td><td>右上角红灯笼“送祝福”，以顶部为轴左右摆动 ±4°；悬停提亮。不做悬浮按钮，灯笼和元宵节上线、祝福场景贴合。</td></tr>
+<tr><td>① 选祝福语</td><td>8 条预置祝福语单选列表（超出滚动）；未选时“送出祝福”置灰不可点；选中项白底深红字 + 右侧 ✓。</td></tr>
+<tr><td>② 微信授权</td><td>PC 端展示二维码，扫描线动效提示可扫；二维码 120s 有效，过期后蒙层显示“二维码已失效，点击刷新”。微信内打开时不出现这一步，直接跳转微信网页授权（snsapi_userinfo），授权后回到本页自动进入第③步。</td></tr>
+<tr><td>③ 祝福贺卡</td><td>贺卡含：校庆主视觉、微信头像、昵称、祝福语、“第 N 份祝福”、站点二维码。“保存图片”按 2 倍图导出 PNG；微信内改为提示“长按图片保存，分享到朋友圈”。“再送一条”回到第①步且跳过授权。</td></tr>
+<tr><td>送出后</td><td>新祝福以金色光晕泡泡立即出现在祝福墙上，不用刷新。</td></tr>
+</table>
+<div class="why"><b>为什么只给预置祝福语，不开放自由输入：</b>祝福会公开展示在官网首屏级别的页面上，自由文本就必须做实时内容审核（敏感词 + 人工复审），校庆办没有这个人力，出一条问题内容就是舆情事件。预置 8 条由宣传部审定，覆盖“生日快乐 / 校训 / 校庆主题”几类常见表达；评审时也讨论过“预置 + 自由输入走人工审核”，因为审核时效保证不了而放弃。代价是个性化弱，用贺卡上的头像和昵称来补。</div>
+
+<h4>5.6.3 异常与边界</h4>
+<table>
+<tr><th style="width:190px">场景</th><th>处理</th></tr>
+<tr><td>祝福墙接口为空 / 失败</td><td>泡泡只保留空泡，不渲染任何文字；全站 0 条时中部显示“还没有人送出祝福，点击右上角灯笼，做第一个送祝福的中大人”。<span class="tag p0">v1.3 新增</span> 联调时接口超时，泡泡里直接显示了 undefined，属于前端未判空，已列入必测项。</td></tr>
+<tr><td>祝福不足 7 条</td><td>有几条显示几条，其余为空泡。</td></tr>
+<tr><td>用户拒绝授权</td><td>回到本页，toast“需要授权微信昵称和头像才能生成贺卡”，停留在第①步，已选祝福语保留。</td></tr>
+<tr><td>二维码过期</td><td>停止轮询，二维码蒙层 + “点击刷新”，刷新后重新计时 120s。</td></tr>
+<tr><td>关闭弹层</td><td>第①②步只能点“取消”关闭，不响应点击遮罩（避免误触丢失进度）；第③步可任意方式关闭。</td></tr>
+<tr><td>频率限制</td><td>同一用户每天最多送 10 次，超出时 toast“今天已经送出很多祝福啦，明天再来吧”；同一 IP 每分钟最多请求 30 次。</td></tr>
+<tr><td>头像跨域导致导出失败</td><td>头像由后端代理转为同域地址再渲染；仍失败时使用默认头像，不阻断导出。</td></tr>
+<tr><td>隐私</td><td>授权页说明“仅获取微信昵称和头像，用于生成祝福贺卡”；不获取手机号，不展示他人昵称（祝福墙只展示祝福语）。</td></tr>
+</table>
+
+<h3 id="s5-7">5.7 捐赠</h3>
+<figure><img src="img/p21_jz.jpg" alt=""><figcaption>图 5-18 捐赠：基金切换 + 公众号承接</figcaption></figure>
+<ul class="tight">
+<li>左侧两个基金：“世纪中大发展基金”“中大人·家基金”，点击切换中间说明卡片（淡入上移 600ms）；选中项深红底、图标金底。</li>
+<li>右侧为教育发展基金会、校友会两个公众号二维码。实际捐赠、开票、捐赠证书都在基金会公众号内完成，本站<b>不承载支付</b>（v1.2 决策：站群不具备支付资质，自建支付需另走财务和安全审批，时间不允许）。</li>
+<li>“基金工作”“广募宣传”为三级栏目，本期使用 T02 时间列表模板发布文章。</li>
+</ul>
+
+<h3 id="s5-8">5.8 云上中大</h3>
+<div class="two">
+<figure><img src="img/p22_yxy.jpg" alt=""><figcaption>图 5-19 云校园：插画式五校园</figcaption></figure>
+<figure><img src="img/p23_vr.jpg" alt=""><figcaption>图 5-20 点击校区进入 720° 全景</figcaption></figure>
+</div>
+<ul class="tight">
+<li><b>云校园：</b>整屏插画（山体 5 层 + 横向飘动的云），五个校区用红色竖幅标注：广州校区南校园 / 北校园 / 东校园、深圳校区、珠海校区。滚动鼠标滚轮整体缩放 1 ~ 1.35 倍；进入时中部提示“上下滚动鼠标滚轮查看更多内容”，3s 后淡出。</li>
+<li>校区悬停上浮 10px，下方出现“进入 XX 全景 ›”；点击弹出全景层，嵌入第三方全景服务（iframe），支持拖拽、缩放、热点跳转；加载失败时显示校区实景图 + “全景加载失败，点击重试”。</li>
+<li>插画由设计按图层切图（背景、山体、建筑、云分层），方便做视差，也方便后续单独替换某个校区建筑。</li>
+</ul>
+<figure><img src="img/p24_ykz.jpg" alt=""><figcaption>图 5-21 云看展：“南校园博物馆”为建设中状态</figcaption></figure>
+<ul class="tight">
+<li>4 个线上展厅卡片，悬停上浮 10px；点击新窗口打开对应线上展厅链接。</li>
+<li>“建设中”状态：图片灰度、左上角“建设中”角标、底部文案“博物馆展陈正在建设中”；点击只 toast 提示，不跳转。后台把状态改为“已开放”并填链接后自动恢复正常样式。</li>
+</ul>
+
+<h3 id="s5-9">5.9 校庆服务</h3>
+<div class="two">
+<figure><img src="img/p25_xqbs.jpg" alt=""><figcaption>图 5-22 标识下载前须勾选使用规范</figcaption></figure>
+<figure><img src="img/p26_wccp.jpg" alt=""><figcaption>图 5-23 文创产品</figcaption></figure>
+<figure><img src="img/p27_xyfw.jpg" alt=""><figcaption>图 5-24 校友服务</figcaption></figure>
+<figure><img src="img/p28_lxwm.jpg" alt=""><figcaption>图 5-25 联系我们</figcaption></figure>
+</div>
+<table>
+<tr><th style="width:120px">页面</th><th>规则</th></tr>
+<tr><td>校庆标识及主题</td><td>6 个下载项：管理指南、标识下载、VI 手册、VI 视频、主题下载、主题 PPT，每项显示中英文名称、格式和大小。点击先弹“下载前请阅读”使用规范，勾选“我已阅读并同意”后“开始下载”才可点。文件放学校文件服务器，不走站群附件（单个最大 46MB，站群附件上限 20MB）。</td></tr>
+<tr><td>文创产品</td><td>顶部 3 个系列卡片（中大印象 / 中大手创 / 逸仙拾趣），点击切换下方商品网格；商品只展示图和名称，不显示价格（价格以小程序为准，避免两边不一致）。右下角绿色“购买入口”悬停弹出文创小程序码。</td></tr>
+<tr><td>校友服务</td><td>左：校友业务指引（本科生 / 研究生 / 其他切换，6 个常办事项）、校友婚纱照办理流程（填表 › 发送邮箱 › 回复 › 登记表打印 › 入校递交）；右：入校预约三步 + “无校友卡入校申请”“校友卡申请”两个小程序码、校友活动预告。所有事项链接到校友总会已有办事页，本站不重复建表单。</td></tr>
+<tr><td>联系我们</td><td>办公地址、邮箱（可一键复制）、电话、邮编；微信公众号 / 微博 / 视频号 / 抖音图标悬停弹出二维码；“校友服务大厅”跳转校友服务页。</td></tr>
+</table>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRD｜中山大学百年校庆网站（世纪中大 山高水长）v1.3</title>
+<style>
+:root{--red:#882d27;--red-d:#401918;--green:#066a2a;--gold:#d69827;--ink:#1f2329;--sub:#646a73;--line:#e5e6eb;--bg:#f7f8fa;--blue:#245bdb}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff;font-size:14.5px;line-height:1.78}
+.layout{display:flex;max-width:1360px;margin:0 auto}
+.toc{width:248px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px 40px 24px;border-right:1px solid var(--line);font-size:13px;background:#fcfcfd}
+.toc b{display:block;font-size:12px;color:var(--sub);margin-bottom:10px;letter-spacing:1px}
+.toc a{display:block;color:#3b4049;text-decoration:none;padding:3px 0}
+.toc a.l2{padding-left:14px;color:var(--sub);font-size:12.5px}
+.toc a:hover{color:var(--blue)}
+main{flex:1;min-width:0;padding:40px 64px 120px}
+h1{font-size:28px;margin:0 0 6px;line-height:1.4}
+h2{font-size:22px;margin:56px 0 16px;padding-top:12px;border-top:2px solid var(--ink)}
+h3{font-size:17px;margin:34px 0 10px}
+h4{font-size:15px;margin:22px 0 8px;color:#2b2f36}
+p{margin:8px 0}
+.muted{color:var(--sub)}
+.small{font-size:12.5px}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600;white-space:nowrap}
+td.c,th.c{text-align:center}
+.cover{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:26px}
+.cover .band{background:linear-gradient(100deg,#401918,#882d27 55%,#a2552c);color:#f6e7c8;padding:26px 30px 22px;position:relative}
+.cover .band small{letter-spacing:3px;font-size:12px;opacity:.8}
+.cover .band h1{color:#fff;margin:8px 0 4px}
+.cover .band .sl{font-family:"STKaiti","Kaiti SC",serif;font-size:20px;color:#edb91b;letter-spacing:4px}
+.cover .meta{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px}
+.cover .meta div{padding:12px 16px;border-right:1px solid var(--line);border-top:1px solid var(--line)}
+.cover .meta div:nth-child(4n){border-right:0}
+.cover .meta span{display:block;color:var(--sub);font-size:12px}
+.tag{display:inline-block;font-size:11.5px;line-height:18px;padding:0 7px;border-radius:3px;margin-right:4px;white-space:nowrap}
+.p0{background:#fde2e2;color:#c0392b}.p1{background:#fff1d6;color:#a8660b}.p2{background:#e8f3ff;color:#245bdb}
+.ok{background:#e3f5e8;color:#1f7a3d}.no{background:#eee;color:#666}
+.note{background:#fff8e6;border-left:3px solid #f0a020;padding:10px 14px;margin:12px 0;font-size:13.5px;border-radius:0 6px 6px 0}
+.why{background:#eef4ff;border-left:3px solid var(--blue);padding:10px 14px;margin:12px 0;font-size:13.5px;border-radius:0 6px 6px 0}
+.warn{background:#fdecec;border-left:3px solid #d64545;padding:10px 14px;margin:12px 0;font-size:13.5px;border-radius:0 6px 6px 0}
+figure{margin:16px 0 22px}
+figure img{width:100%;display:block;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:12.5px;color:var(--sub);margin-top:6px;text-align:center}
+.pic{position:relative}
+.pic i{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#e8402f;color:#fff;font-style:normal;font-size:12.5px;font-weight:700;text-align:center;line-height:24px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 2px 6px rgba(0,0,0,.4)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two figure{margin:6px 0}
+ul.tight,ol.tight{margin:6px 0;padding-left:22px}
+ul.tight li,ol.tight li{margin:3px 0}
+code{background:#f2f3f5;padding:1px 6px;border-radius:3px;font-size:12.5px;font-family:Menlo,Consolas,monospace;color:#b4372f}
+.ia{border:1px solid var(--line);border-radius:8px;padding:18px 16px;background:#fbfaf6;overflow-x:auto}
+.ia .root{width:200px;margin:0 auto 22px;text-align:center;background:var(--red-d);color:#f6e7c8;border-radius:6px;padding:8px;font-weight:600;position:relative}
+.ia .root:after{content:"";position:absolute;left:50%;bottom:-12px;width:1px;height:12px;background:#b9a98a}
+.ia .cols{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:10px;position:relative;padding-top:12px;border-top:1px solid #b9a98a}
+.ia .col h5{margin:0 0 8px;background:var(--red);color:#fff;font-size:13px;text-align:center;padding:6px 4px;border-radius:5px}
+.ia .col div{background:#fff;border:1px solid #e6dcc5;border-radius:4px;padding:5px 8px;margin-bottom:6px;font-size:12.5px}
+.ia .col div em{display:block;font-style:normal;font-size:11px;color:#8a7d64;margin-top:2px}
+.ia .col div.ext{border-style:dashed;color:#8a7d64}
+.steps{display:flex;gap:0;margin:12px 0}
+.steps div{flex:1;background:#f2efe6;padding:10px 12px 10px 22px;font-size:13px;position:relative;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%)}
+.steps div:first-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);padding-left:14px}
+.steps div b{display:block;color:var(--red);font-size:13px}
+.steps div:nth-child(even){background:#e9e2d0}
+.gantt{border:1px solid var(--line);border-radius:8px;overflow-x:auto;font-size:12px}
+.gantt table{margin:0;border:0;min-width:960px;table-layout:fixed}
+.gantt th,.gantt td{border:0;border-bottom:1px solid #f0f1f3;padding:0;height:26px;white-space:nowrap}
+.gantt th.task,.gantt td.task{position:sticky;left:0;background:#fff;z-index:2;overflow:hidden;text-overflow:ellipsis;padding:0 8px;width:200px;min-width:200px;border-right:1px solid var(--line);font-weight:normal}
+.gantt td.own{padding:0 6px;color:var(--sub);width:58px;border-right:1px solid var(--line)}
+.gantt td.ph{background:#f7f3ea;font-weight:600;color:var(--red-d)}
+.gantt .d{width:12px;min-width:12px;text-align:center;font-weight:normal;color:#8f959e;font-size:9px;position:relative;line-height:1.25;overflow:hidden}
+.gantt .we{background:#fafafa}
+.gantt .hol{background:#fdeeee}
+.gantt .bar{position:absolute;left:0;right:0;top:7px;height:12px}
+.gantt .b-pm{background:#882d27}.gantt .b-ui{background:#d69827}.gantt .b-fe{background:#2f7d4f}.gantt .b-be{background:#245bdb}.gantt .b-qa{background:#7a5cc2}.gantt .b-ct{background:#9aa0a6}
+.gantt .ms{position:absolute;left:1px;top:7px;width:10px;height:10px;background:#e8402f;transform:rotate(45deg)}
+.gantt .mon th{background:var(--bg);color:var(--ink);font-weight:600;text-align:left;padding-left:6px;border-right:1px solid var(--line)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:8px 0}
+.legend span:before{content:"";display:inline-block;width:14px;height:9px;margin-right:5px;vertical-align:middle;border-radius:2px;background:var(--c)}
+svg text{font-family:-apple-system,"PingFang SC",sans-serif}
+@media print{.toc{display:none}main{padding:0 20px}h2{page-break-before:always}figure,table{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc">
+<b>目录</b>
+<a href="#s1">1 修订记录</a>
+<a href="#s2">2 背景与目标</a><a class="l2" href="#s2-3">用户与场景</a><a class="l2" href="#s2-4">本期范围</a>
+<a href="#s3">3 信息架构</a><a class="l2" href="#s3-2">页面清单与模板</a>
+<a href="#s4">4 全局框架与通用交互</a><a class="l2" href="#s4-1">内页框架</a><a class="l2" href="#s4-2">导航与菜单</a><a class="l2" href="#s4-4">底部栏目坞</a><a class="l2" href="#s4-5">首访引导</a><a class="l2" href="#s4-6">状态与反馈</a><a class="l2" href="#s4-7">移动端</a>
+<a href="#s5">5 页面需求</a><a class="l2" href="#s5-1">首页</a><a class="l2" href="#s5-2">校庆动态</a><a class="l2" href="#s5-3">百年峥嵘</a><a class="l2" href="#s5-4">百年树人</a><a class="l2" href="#s5-5">学术沿革</a><a class="l2" href="#s5-6">送祝福</a><a class="l2" href="#s5-7">捐赠</a><a class="l2" href="#s5-8">云上中大</a><a class="l2" href="#s5-9">校庆服务</a>
+<a href="#s6">6 后台、接口与埋点</a>
+<a href="#s7">7 非功能需求</a>
+<a href="#s8">8 项目排期</a>
+<a href="#s9">9 测试验收与上线</a>
+<a href="#s10">10 风险与待确认</a>
+</nav>
+<main>
+
+<div class="cover">
+  <div class="band"><small>PRODUCT REQUIREMENTS DOCUMENT</small>
+    <h1>中山大学百年校庆网站 产品需求文档</h1>
+    <div class="sl">世纪中大 · 山高水长</div></div>
+  <div class="meta">
+    <div><span>文档版本</span>v1.3（联调后修订）</div>
+    <div><span>更新日期</span>2024-02-06</div>
+    <div><span>文档状态</span>已评审 · 开发中</div>
+    <div><span>计划上线</span>2024-02-24（元宵节）</div>
+    <div><span>需求方</span>百年校庆办公室</div>
+    <div><span>协同单位</span>党委宣传部、网络与信息中心、教育发展与校友事务办</div>
+    <div><span>线上地址</span>sysu100.sysu.edu.cn</div>
+    <div><span>配套文件</span>高保真原型 v1.3 ／ 视觉设计规范</div>
+  </div>
+</div>
+
+<h2 id="s1">1 修订记录</h2>
+<table>
+<tr><th style="width:70px">版本</th><th style="width:100px">日期</th><th>修订内容</th><th style="width:120px">评审 / 确认</th></tr>
+<tr><td>v0.1</td><td>2024-01-05</td><td>栏目框架初稿：7 个一级栏目、22 个二级栏目；首页定为“全屏大图 + 倒计时”，不做传统门户式首页。</td><td>校庆办内部讨论</td></tr>
+<tr><td>v1.0</td><td>2024-01-12</td><td>需求评审版：补齐各页面字段、列表规则、移动端适配范围；确定沿用学校站群（VSB）发布，不单独建 CMS。</td><td>1/12 需求评审会</td></tr>
+<tr><td>v1.1</td><td>2024-01-19</td><td>新增“送祝福”完整流程与微信授权方案；“祝福语”由自由输入改为预置选择（理由见 5.6）；首访新手引导上墙。</td><td>宣传部、网络中心</td></tr>
+<tr><td>v1.2</td><td>2024-01-26</td><td>视觉定稿后同步交互细节；“在线捐赠支付”移出本期，改为基金会公众号承接；云校园全景改用第三方全景服务嵌入。</td><td>1/26 设计评审</td></tr>
+<tr><td>v1.3</td><td>2024-02-06</td><td>第一轮联调后修订：祝福墙空数据 / 接口异常时不渲染文字（联调时出现 undefined）；竖屏提示限一次会话一次；英文站本期只做首页和校庆动态；补充上线检查清单。</td><td>2/6 联调复盘</td></tr>
+</table>
+
+<h2 id="s2">2 背景与目标</h2>
+<h3>2.1 背景</h3>
+<p>2024 年 11 月 12 日是中山大学建校 100 周年。2023 年 11 月 12 日学校发布百年校庆标识和主题“世纪中大 山高水长”，校庆工作进入为期一年的集中宣传期。此前校庆相关信息散落在学校新闻网、各学院网站和十几个公众号里，校友想找“校庆什么时候、怎么回去、能做点什么”，没有一个统一入口。</p>
+<p>校庆办希望在 2024 年元宵节（2 月 24 日）上线校庆官网，承接三件事：<b>对外发布校庆权威信息</b>、<b>集中展示百年校史与学术积淀</b>、<b>给海内外校友一个低门槛的参与方式</b>。网站要一直运营到 11 月校庆日之后，内容会持续增长，所以栏目和模板要按“全年可持续更新”来设计，而不是做一次性的活动页。</p>
+
+<h3>2.2 目标与衡量方式</h3>
+<table>
+<tr><th>目标</th><th>衡量指标（目标值）</th><th>口径 / 数据来源</th></tr>
+<tr><td>成为校庆信息的唯一权威出口</td><td>校庆类通知、公告 100% 在本站首发，其他渠道引用本站链接</td><td>宣传部发布台账</td></tr>
+<tr><td>让校友愿意来、愿意转</td><td>上线首月 UV ≥ 15 万；送祝福贺卡保存 / 分享率 ≥ 35%</td><td>站群访问统计；祝福接口“生成贺卡”与“保存图片”事件比</td></tr>
+<tr><td>校史内容被看完，而不是只看首页</td><td>内页访问占比 ≥ 55%；中山手创、世纪中大页平均停留 ≥ 60s</td><td>站群访问统计（页面级）</td></tr>
+<tr><td>校庆当日扛得住</td><td>11/12 当天首页可用率 99.9%，首屏 ≤ 3s（4G）</td><td>网络中心监控</td></tr>
+</table>
+<p class="muted small">注：以上为立项时与校庆办约定的目标值，不作为验收硬指标；上线验收以第 9 章用例为准。</p>
+
+<h3 id="s2-3">2.3 用户与场景</h3>
+<table>
+<tr><th style="width:130px">用户</th><th>典型场景</th><th>最关心</th><th style="width:150px">对应栏目</th></tr>
+<tr><td>海内外校友</td><td>朋友圈 / 校友群看到链接，在手机微信里打开；有空时在电脑上细看校史</td><td>校庆日期和返校安排、怎么送祝福、怎么入校</td><td>送祝福、校友服务、校庆动态</td></tr>
+<tr><td>在校师生</td><td>查看校庆活动、下载校庆标识做海报和 PPT</td><td>标识规范、活动报名、文创</td><td>校庆活动、校庆标识及主题</td></tr>
+<tr><td>媒体与公众</td><td>写稿查资料、了解中大历史</td><td>权威表述、历史图片</td><td>百年峥嵘、学术沿革、媒体报道</td></tr>
+<tr><td>校内各单位</td><td>提交本单位“献礼百年校庆”活动稿件</td><td>投稿流程、上线时效</td><td>校庆活动（后台）</td></tr>
+<tr><td>校庆办 / 宣传部</td><td>发布公告、审核稿件、调整首页大图</td><td>发布快、改得动、不出错</td><td>站群后台</td></tr>
+</table>
+
+<h3 id="s2-4">2.4 本期范围</h3>
+<table>
+<tr><th style="width:90px">优先级</th><th>功能</th></tr>
+<tr><td><span class="tag p0">P0</span></td><td>首页（轮播 + 倒计时）、顶部导航 / 全屏菜单 / 底部栏目坞、校庆动态 5 个列表、文章详情、送祝福、世纪中大、中山手创、校庆标识下载、联系我们、移动端适配</td></tr>
+<tr><td><span class="tag p1">P1</span></td><td>学者档案、学科档案、科研档案、捐赠、云校园、云看展、文创产品、校友服务、视频祝福、首访新手引导</td></tr>
+<tr><td><span class="tag p2">P2</span></td><td>英文站（本期仅首页 + 校庆动态）、学者档案全量列表、研究生教育概况数据卡片</td></tr>
+<tr><td><span class="tag no">不做</span></td><td>站内在线支付（捐赠走基金会公众号）；用户注册 / 登录体系（只用微信授权取昵称头像）；评论、自由文字祝福等 UGC；站内搜索（内容量小，二期视情况）</td></tr>
+</table>
+<div class="why"><b>为什么不做站内搜索和注册：</b>上线时全站文章预计不到 300 篇，栏目层级只有三层，底部栏目坞已能覆盖导航；注册体系会带来账号安全、隐私合规和找回密码等一整套成本，而网站唯一需要“知道你是谁”的场景只有送祝福，用微信授权就够了。</div>
+
+<h2 id="s3">3 信息架构</h2>
+<h3>3.1 栏目结构</h3>
+<p>一级栏目 7 个，与学校校庆工作的 7 条线一一对应，便于各线负责人认领内容。虚线框为外链栏目（新窗口打开），灰字为三级栏目。</p>
+<div class="ia">
+  <div class="root">首页 · 世纪中大 山高水长</div>
+  <div class="cols">
+    <div class="col"><h5>校庆动态</h5><div>通知公告</div><div>校庆活动<em>7 个分类筛选</em></div><div>校庆新闻</div><div>校庆视频</div><div>媒体报道</div></div>
+    <div class="col"><h5>百年峥嵘</h5><div>中山手创<em>书本翻页</em></div><div>世纪中大<em>时间轴</em></div><div class="ext">今日中大 ↗</div></div>
+    <div class="col"><h5>百年树人</h5><div>本科教学概况<em>本科招生 ↗</em></div><div>研究生教育概况</div><div>卓越教学体系<em>名师名课 / 教材建设 / 教学研究</em></div><div class="ext">国际化办学 ↗</div></div>
+    <div class="col"><h5>学术沿革</h5><div>学者档案</div><div>学科档案</div><div>科研档案<em>自然科学 / 人文社科</em></div></div>
+    <div class="col"><h5>捐赠祝福</h5><div>祝福<em>送祝福 / 视频祝福</em></div><div>捐赠<em>捐赠 / 基金工作 / 广募宣传</em></div></div>
+    <div class="col"><h5>云上中大</h5><div>云校园<em>五校园全景</em></div><div>云看展</div></div>
+    <div class="col"><h5>校庆服务</h5><div>校庆标识及主题</div><div>文创产品</div><div>校友服务</div><div>联系我们</div></div>
+  </div>
+</div>
+
+<h3 id="s3-2">3.2 页面清单与模板复用</h3>
+<p>22 个页面归并为 12 套模板，开发按模板排期。同模板页面只做一次前端，靠站群栏目配置区分内容。</p>
+<table>
+<tr><th>模板</th><th>页面</th><th>优先级</th><th>内容提供方</th></tr>
+<tr><td>T01 首页</td><td>首页</td><td><span class="tag p0">P0</span></td><td>宣传部（轮播图）</td></tr>
+<tr><td>T02 时间列表</td><td>通知公告、媒体报道、校庆活动（带分类）</td><td><span class="tag p0">P0</span></td><td>校庆办、各单位</td></tr>
+<tr><td>T03 图文列表</td><td>校庆新闻</td><td><span class="tag p0">P0</span></td><td>宣传部</td></tr>
+<tr><td>T04 视频网格</td><td>校庆视频、视频祝福</td><td><span class="tag p0">P0</span> / <span class="tag p1">P1</span></td><td>宣传部、校友办</td></tr>
+<tr><td>T05 文章详情</td><td>所有列表的详情页</td><td><span class="tag p0">P0</span></td><td>—</td></tr>
+<tr><td>T06 书本翻页</td><td>中山手创</td><td><span class="tag p0">P0</span></td><td>档案馆</td></tr>
+<tr><td>T07 横向时间轴</td><td>世纪中大</td><td><span class="tag p0">P0</span></td><td>档案馆、校史馆</td></tr>
+<tr><td>T08 概况图文</td><td>本科教学概况、研究生教育概况、卓越教学体系</td><td><span class="tag p1">P1</span></td><td>教务部、研究生院</td></tr>
+<tr><td>T09 卡片轮播</td><td>学者档案、科研档案；学科档案用折叠表格变体</td><td><span class="tag p1">P1</span></td><td>档案馆、科研院、学科办</td></tr>
+<tr><td>T10 互动</td><td>送祝福（独立组件）</td><td><span class="tag p0">P0</span></td><td>校友办（预置祝福语）</td></tr>
+<tr><td>T11 场景页</td><td>云校园、云看展、捐赠</td><td><span class="tag p1">P1</span></td><td>校友办、校史馆、基金会</td></tr>
+<tr><td>T12 服务卡片</td><td>校庆标识及主题、文创产品、校友服务、联系我们</td><td><span class="tag p0">P0</span> / <span class="tag p1">P1</span></td><td>校庆办、校友办</td></tr>
+</table>
+<h4>URL 规则</h4>
+<p>沿用站群静态发布规则：<code>/一级栏目拼音缩写/二级栏目拼音缩写.htm</code>，如通知公告 <code>/xqdt/tzgg.htm</code>、送祝福 <code>/jzzf/zf/szf.htm</code>；分页为 <code>/xqdt/xqxw/2.htm</code>；文章详情 <code>/info/栏目ID/文章ID.htm</code>。英文站挂在 <code>/en/</code>。路径一经上线不再改，便于各渠道长期引用。</p>
